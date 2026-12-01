@@ -1,0 +1,150 @@
+=== Week-5 Automated Unit Tests (unittest) ===
+Command:
+  python -m unittest test_budget.py -v
+
+Output:
+test_capacity_passes (test_budget.TestFeatureBudget.test_capacity_passes) ... ok
+test_cost_estimate (test_budget.TestFeatureBudget.test_cost_estimate) ... ok
+test_daily_budget_fails (test_budget.TestFeatureBudget.test_daily_budget_fails) ... ok
+test_from_env_uses_configured_values (test_budget.TestFeatureBudget.test_from_env_uses_configured_values) ... ok
+test_monthly_budget_fails (test_budget.TestFeatureBudget.test_monthly_budget_fails) ... ok
+test_negative_assumptions_raise_value_error (test_budget.TestFeatureBudget.test_negative_assumptions_raise_value_error) ... ok
+test_recommendation_go_and_no_go (test_budget.TestFeatureBudget.test_recommendation_go_and_no_go) ... ok
+test_rpm_limit_fails (test_budget.TestFeatureBudget.test_rpm_limit_fails) ... ok
+test_tpm_limit_fails (test_budget.TestFeatureBudget.test_tpm_limit_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.003s
+
+OK
+
+=== Week-5 Automated Unit Tests (pytest) ===
+Command:
+  python -m pytest test_budget.py -v
+
+Output:
+collected 9 items
+
+test_budget.py::TestFeatureBudget::test_capacity_passes PASSED [ 11%]
+test_budget.py::TestFeatureBudget::test_cost_estimate PASSED [ 22%]
+test_budget.py::TestFeatureBudget::test_daily_budget_fails PASSED [ 33%]
+test_budget.py::TestFeatureBudget::test_from_env_uses_configured_values PASSED [ 44%]
+test_budget.py::TestFeatureBudget::test_monthly_budget_fails PASSED [ 55%]
+test_budget.py::TestFeatureBudget::test_negative_assumptions_raise_value_error PASSED [ 66%]
+test_budget.py::TestFeatureBudget::test_recommendation_go_and_no_go PASSED [ 77%]
+test_budget.py::TestFeatureBudget::test_rpm_limit_fails PASSED [ 88%]
+test_budget.py::TestFeatureBudget::test_tpm_limit_fails PASSED [100%]
+
+9 passed in 0.12s
+
+=== Week-5 Baseline Run (python budget.py) ===
+
+TOKEN ECONOMICS REPORT
+-----------------------------------
+Input tokens/day: 2,400,000
+Output tokens/day: 600,000
+Total tokens/day: 3,000,000
+Estimated daily cost: $1.4400
+Estimated monthly cost: $43.20
+Daily cost with margin: $1.7280
+Monthly cost with margin: $51.84
+Peak RPM with margin: 36.0
+Peak TPM with margin: 54000
+
+CHECKS
+RPM capacity: PASS
+TPM capacity: PASS
+Daily budget: PASS
+Monthly budget: REVIEW
+
+Recommendation: NO-GO - REVISE assumptions, limits, or design before build.
+
+=== Week-5 What-If Analysis Runs ===
+
+=== Scenario 1: Double daily requests (REQUESTS_PER_DAY=4000) ===
+
+TOKEN ECONOMICS REPORT
+-----------------------------------
+Input tokens/day: 4,800,000
+Output tokens/day: 1,200,000
+Total tokens/day: 6,000,000
+Estimated daily cost: $2.8800
+Estimated monthly cost: $86.40
+Daily cost with margin: $3.4560
+Monthly cost with margin: $103.68
+Peak RPM with margin: 36.0
+Peak TPM with margin: 54000
+
+CHECKS
+RPM capacity: PASS
+TPM capacity: PASS
+Daily budget: REVIEW
+Monthly budget: REVIEW
+
+Recommendation: NO-GO - REVISE assumptions, limits, or design before build.
+
+=== Scenario 2: Increase avg input tokens (AVG_INPUT_TOKENS=2500) ===
+
+TOKEN ECONOMICS REPORT
+-----------------------------------
+Input tokens/day: 5,000,000
+Output tokens/day: 600,000
+Total tokens/day: 5,600,000
+Estimated daily cost: $2.2200
+Estimated monthly cost: $66.60
+Daily cost with margin: $2.6640
+Monthly cost with margin: $79.92
+Peak RPM with margin: 36.0
+Peak TPM with margin: 100800
+
+CHECKS
+RPM capacity: PASS
+TPM capacity: REVIEW
+Daily budget: REVIEW
+Monthly budget: REVIEW
+
+Recommendation: NO-GO - REVISE assumptions, limits, or design before build.
+
+=== Scenario 3: Increase peak RPM (PEAK_REQUESTS_PER_MINUTE=55) ===
+
+TOKEN ECONOMICS REPORT
+-----------------------------------
+Input tokens/day: 2,400,000
+Output tokens/day: 600,000
+Total tokens/day: 3,000,000
+Estimated daily cost: $1.4400
+Estimated monthly cost: $43.20
+Daily cost with margin: $1.7280
+Monthly cost with margin: $51.84
+Peak RPM with margin: 66.0
+Peak TPM with margin: 99000
+
+CHECKS
+RPM capacity: REVIEW
+TPM capacity: PASS
+Daily budget: PASS
+Monthly budget: REVIEW
+
+Recommendation: NO-GO - REVISE assumptions, limits, or design before build.
+
+=== Scenario 4: Reduce avg output tokens (AVG_OUTPUT_TOKENS=150) ===
+
+TOKEN ECONOMICS REPORT
+-----------------------------------
+Input tokens/day: 2,400,000
+Output tokens/day: 300,000
+Total tokens/day: 2,700,000
+Estimated daily cost: $1.0800
+Estimated monthly cost: $32.40
+Daily cost with margin: $1.2960
+Monthly cost with margin: $38.88
+Peak RPM with margin: 36.0
+Peak TPM with margin: 48600
+
+CHECKS
+RPM capacity: PASS
+TPM capacity: PASS
+Daily budget: PASS
+Monthly budget: PASS
+
+Recommendation: GO - WITHIN configured planning limits.
