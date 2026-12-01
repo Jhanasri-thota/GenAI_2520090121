@@ -72,4 +72,20 @@ python main.py
 ```
 
 ## 7. Verified Outputs
-See [`outputs/test_and_run_output.txt`](outputs/test_and_run_output.txt) for verified `unittest` (9/9 passed), `pytest` (9/9 passed), and live local `OllamaProvider` token/latency capture results. Live `main.py` end-to-end runs against Gemini and MongoDB Atlas require configuring `GEMINI_API_KEY` and `MONGODB_URI` in your local `.env`.
+See [`outputs/test_and_run_output.txt`](outputs/test_and_run_output.txt) for full recorded evidence:
+
+- **Unit Tests (`test_client.py`)**: `unittest` (9/9 passed) and `pytest` (9/9 passed).
+- **Live Local Ollama Run**: `Ollama` (`llama3.2`) — `32` input tokens, `32` output tokens, `64` total tokens, `13561.39 ms` latency, `$0.00` hosted cost (`local_inference_cost_not_included`), `status: success`, `attempts: 1`.
+- **Live Gemini & MongoDB Atlas Run**:
+  - **Provider:** `Gemini`
+  - **Model:** `gemini-3.5-flash-lite`
+  - **Input tokens:** `11`
+  - **Output tokens:** `648`
+  - **Total tokens:** `659`
+  - **Latency:** `3254.06 ms`
+  - **Estimated cost:** `$0.00`
+  - **Status:** `success`
+  - **Attempts:** `1`
+  - **MongoDB logging:** Successful (`llm_monitoring.api_usage`)
+- **Failure Monitoring in MongoDB**: Failed Gemini requests (`404`, `503`, `504`) were also recorded in MongoDB (`llm_monitoring.api_usage`), verifying error observability across non-retryable (`404`) and transient (`503`, `504`) failures.
+

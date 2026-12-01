@@ -64,3 +64,19 @@ Captured Usage Record:
   "attempts": 1,
   "timestamp": "2026-12-01T03:40:25.953201+00:00"
 }
+
+=== Week-3 Verified Live Gemini & MongoDB Atlas Run ===
+Provider: Gemini
+Model: gemini-3.5-flash-lite
+Input tokens: 11
+Output tokens: 648
+Total tokens: 659
+Latency: 3254.06 ms
+Estimated cost: $0.00
+Status: success
+Attempts: 1
+MongoDB logging: successful (database: llm_monitoring, collection: api_usage)
+
+=== Week-3 Verified Failure Logging Observations (MongoDB) ===
+Failed Gemini requests with HTTP status codes 404, 503, and 504 were recorded in MongoDB (llm_monitoring.api_usage) with status "failed" and error details.
+
