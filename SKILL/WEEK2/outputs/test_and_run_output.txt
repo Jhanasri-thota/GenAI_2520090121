@@ -1,0 +1,38 @@
+=== Week-2 Unit Tests (unittest) ===
+Command:
+  python -m unittest test_client.py -v
+
+Output:
+test_gemini_provider_uses_configured_model (test_client.TestLLMClient.test_gemini_provider_uses_configured_model) ... ok
+test_generate (test_client.TestLLMClient.test_generate) ... ok
+test_ollama_provider_calls_local_endpoint (test_client.TestLLMClient.test_ollama_provider_calls_local_endpoint) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.006s
+
+OK
+
+=== Week-2 Unit Tests (pytest) ===
+Command:
+  python -m pytest test_client.py -v
+
+Output:
+collected 3 items
+
+test_client.py::TestLLMClient::test_gemini_provider_uses_configured_model PASSED [ 33%]
+test_client.py::TestLLMClient::test_generate PASSED [ 66%]
+test_client.py::TestLLMClient::test_ollama_provider_calls_local_endpoint PASSED [100%]
+
+3 passed in 1.55s
+
+=== Week-2 Live Local Ollama Run ===
+Command:
+  python main.py
+Inputs:
+  Provider: ollama
+  Question: What is an API in two short sentences?
+
+Output:
+Choose provider (gemini/ollama): Enter your question:
+LLM Response:
+An API, or Application Programming Interface, is a set of defined rules that allows different software systems to communicate with each other and exchange data. In simpler terms, an API acts as a messenger between different applications, allowing them to request and receive data, services, or functionality.

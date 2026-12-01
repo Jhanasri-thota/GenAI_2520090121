@@ -1,0 +1,66 @@
+=== Week-3 Unit Tests (unittest) ===
+Command:
+  python -m unittest test_client.py -v
+
+Output:
+test_gemini_cost_estimation (test_client.TestLLMClient.test_gemini_cost_estimation) ... ok
+test_gemini_provider_extracts_usage_metadata (test_client.TestLLMClient.test_gemini_provider_extracts_usage_metadata) ... ok
+test_generate_and_log_usage (test_client.TestLLMClient.test_generate_and_log_usage) ... ok
+test_logs_failure_after_non_retryable_error (test_client.TestLLMClient.test_logs_failure_after_non_retryable_error) ... ok
+test_ollama_provider_extracts_token_counts (test_client.TestLLMClient.test_ollama_provider_extracts_token_counts) ... ok
+test_retry_then_success_on_timeout (test_client.TestLLMClient.test_retry_then_success_on_timeout) ... ok
+test_log_call_retries_and_returns_false_on_pymongo_error (test_client.TestUsageLogger.test_log_call_retries_and_returns_false_on_pymongo_error) ... ok
+test_log_call_success (test_client.TestUsageLogger.test_log_call_success) ... ok
+test_raises_when_mongodb_uri_missing (test_client.TestUsageLogger.test_raises_when_mongodb_uri_missing) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.038s
+
+OK
+
+=== Week-3 Unit Tests (pytest) ===
+Command:
+  python -m pytest test_client.py -v
+
+Output:
+collected 9 items
+
+test_client.py::TestLLMClient::test_gemini_cost_estimation PASSED [ 11%]
+test_client.py::TestLLMClient::test_gemini_provider_extracts_usage_metadata PASSED [ 22%]
+test_client.py::TestLLMClient::test_generate_and_log_usage PASSED [ 33%]
+test_client.py::TestLLMClient::test_logs_failure_after_non_retryable_error PASSED [ 44%]
+test_client.py::TestLLMClient::test_ollama_provider_extracts_token_counts PASSED [ 55%]
+test_client.py::TestLLMClient::test_retry_then_success_on_timeout PASSED [ 66%]
+test_client.py::TestUsageLogger::test_log_call_retries_and_returns_false_on_pymongo_error PASSED [ 77%]
+test_client.py::TestUsageLogger::test_log_call_success PASSED [ 88%]
+test_client.py::TestUsageLogger::test_raises_when_mongodb_uri_missing PASSED [100%]
+
+9 passed in 2.15s
+
+=== Week-3 Live Local Ollama Monitoring Smoke Test ===
+Provider: OllamaProvider("llama3.2") with LLMClient + in-memory CaptureLogger
+Prompt: "What is MongoDB in one sentence?"
+
+Output:
+Latency: 13561.39 ms
+Input tokens: 32
+Output tokens: 32
+Estimated cost (USD): 0.0
+
+LLM Response:
+MongoDB is a popular NoSQL document-based database that stores data in JSON-like documents and allows for flexible schema design, high scalability, and high performance.
+
+Captured Usage Record:
+{
+  "provider": "Ollama",
+  "model": "llama3.2",
+  "input_tokens": 32,
+  "output_tokens": 32,
+  "total_tokens": 64,
+  "latency_ms": 13561.39,
+  "estimated_cost_usd": 0.0,
+  "cost_type": "local_inference_cost_not_included",
+  "status": "success",
+  "attempts": 1,
+  "timestamp": "2026-12-01T03:40:25.953201+00:00"
+}
